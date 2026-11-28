@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLB Data - Buy Cheap Data</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Inter',sans-serif;background:#F8FAFC} .hide{display:none} .bundle-card{transition:.2s} .bundle-card:active{transform:scale(.98)}</style>
+</head>
+<body class="max-w-md mx-auto min-h-screen bg-slate-50 pb-24">
+<div class="bg-blue-600 text-white px-5 pt-6 pb-8 rounded-b-[28px] shadow-lg">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 bg-white rounded-full flex items-center justify-center text-blue-600 font-extrabold text-lg">K</div>
+<div><p class="font-bold text-lg leading-none">KLB Data</p><p class="text-blue-100 text-xs mt-1">Welcome back, Kachallah</p></div>
+</div>
+<div class="flex gap-2">
+<button onclick="showPage('admin')" class="bg-blue-500 px-3 py-1.5 rounded-full text-xs font-semibold">Admin Console</button>
+<button onclick="showPage('profile')" class="bg-blue-500 w-9 h-9 rounded-full">👤</button>
+</div>
+</div>
+<div class="bg-white text-slate-900 mt-5 rounded-2xl p-4 flex justify-between items-center shadow">
+<div><p class="text-xs text-slate-500">Wallet Balance</p><p id="balanceText" class="text-2xl font-extrabold">₦0.00</p></div>
+<div class="flex gap-2">
+<button onclick="showPage('buy')" class="bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-bold">Buy Data</button>
+<button onclick="showPage('fund')" class="bg-slate-100 px-4 py-2.5 rounded-xl text-sm font-bold">Fund Wallet</button>
+</div>
+</div>
+</div>
+<div id="page-home" class="px-5 mt-5">
+<p class="font-bold text-slate-800 mb-3">Quick Actions</p>
+<div class="grid grid-cols-4 gap-2 text-center">
+<button onclick="showPage('buy')" class="bg-white p-3 rounded-2xl shadow-sm"><div class="text-2xl">📶</div><p class="text-[11px] font-semibold mt-1">Buy Data</p></button>
+<button onclick="showPage('fund')" class="bg-white p-3 rounded-2xl shadow-sm"><div class="text-2xl">💰</div><p class="text-[11px] font-semibold mt-1">Fund Wallet</p></button>
+<button onclick="showPage('history')" class="bg-white p-3 rounded-2xl shadow-sm"><div class="text-2xl">🧾</div><p class="text-[11px] font-semibold mt-1">History</p></button>
+<button onclick="showPage('profile')" class="bg-white p-3 rounded-2xl shadow-sm"><div class="text-2xl">👤</div><p class="text-[11px] font-semibold mt-1">Profile</p></button>
+</div>
+<div class="flex justify-between items-center mt-6 mb-3">
+<p class="font-bold text-slate-800">Popular Data Bundles</p>
+<button onclick="showPage('buy')" class="text-blue-600 text-xs font-bold">View All ›</button>
+</div>
+<div id="bundleList" class="space-y-3"></div>
+<p class="font-bold text-slate-800 mt-6 mb-3">Recent Transactions</p>
+<div id="recentList" class="bg-white rounded-2xl p-5 text-center text-slate-400 text-sm">No transactions yet</div>
+</div>
+<div id="page-buy" class="px-5 mt-5 hide">
+<p class="font-extrabold text-xl">Buy Data</p>
+<p class="text-slate-500 text-sm mb-4">Fast delivery, all networks</p>
+<div class="flex gap-2 mb-4" id="networkTabs"></div>
+<label class="text-xs font-bold text-slate-500">PHONE NUMBER</label>
+<input id="phoneInput" placeholder="e.g 0803..." class="w-full mt-1 mb-4 p-3.5 rounded-xl border bg-white outline-none" inputmode="numeric">
+<label class="text-xs font-bold text-slate-500">SELECT BUNDLE</label>
+<div id="buyBundles" class="space-y-2 mt-2"></div>
+<div class="bg-white rounded-2xl p-4 mt-4 flex justify-between"><span>Selected</span><b id="selectedText">None</b></div>
+<button onclick="buyNow()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold mt-4">Buy Now</button>
+<button onclick="showPage('home')" class="w-full py-3 text-slate-500 text-sm">← Back Home</button>
+</div>
+<div id="page-fund" class="px-5 mt-5 hide">
+<p class="font-extrabold text-xl">Fund Wallet</p>
+<p class="text-slate-500 text-sm mb-4">Add money to your wallet</p>
+<div class="grid grid-cols-3 gap-2">
+<button onclick="setAmount(500)" class="bg-white p-3 rounded-xl font-bold">₦500</button>
+<button onclick="setAmount(1000)" class="bg-white p-3 rounded-xl font-bold">₦1,000</button>
+<button onclick="setAmount(5000)" class="bg-white p-3 rounded-xl font-bold">₦5,000</button>
+</div>
+<input id="fundAmount" type="number" placeholder="Enter amount e.g 2000" class="w-full mt-4 p-3.5 rounded-xl border bg-white outline-none">
+<button onclick="fundWallet()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold mt-4">Fund Wallet Now</button>
+<div class="bg-blue-50 p-4 rounded-2xl mt-4 text-sm text-blue-800">Demo Mode: Funding is instant for testing.</div>
+<button onclick="showPage('home')" class="w-full py-3 text-slate-500 text-sm">← Back Home</button>
+</div>
+<div id="page-history" class="px-5 mt-5 hide">
+<p class="font-extrabold text-xl">Transaction History</p>
+<div id="historyList" class="mt-4 space-y-2"></div>
+<button onclick="showPage('home')" class="w-full py-3 text-slate-500 text-sm">← Back Home</button>
+</div>
+<div id="page-profile" class="px-5 mt-5 hide">
+<p class="font-extrabold text-xl">Profile</p>
+<div class="bg-white rounded-2xl p-5 mt-4 text-center">
+<div class="w-16 h-16 bg-blue-600 text-white rounded-full mx-auto flex items-center justify-center text-2xl font-bold">K</div>
+<p class="font-bold mt-2">Kachallah</p><p class="text-slate-500 text-sm">kachallah@klbdata.com</p>
+</div>
+<div class="bg-white rounded-2xl p-4 mt-3 text-sm space-y-3"><p>📞 Phone: <b>0803 000 0000</b></p><p>✅ Account: Verified</p><p>🎁 Referral Code: <b>KLB123</b></p></div>
+<button onclick="showPage('home')" class="w-full py-3 text-slate-500 text-sm">← Back Home</button>
+</div>
+<div id="page-admin" class="px-5 mt-5 hide">
+<p class="font-extrabold text-xl">Admin Console</p>
+<div class="grid grid-cols-2 gap-3 mt-4">
+<div class="bg-white p-4 rounded-2xl"><p class="text-xs text-slate-500">Total Users</p><p class="font-extrabold text-xl">1,240</p></div>
+<div class="bg-white p-4 rounded-2xl"><p class="text-xs text-slate-500">Total Orders</p><p class="font-extrabold text-xl" id="adminOrders">0</p></div>
+</div>
+<div class="bg-white p-4 rounded-2xl mt-3"><p class="font-bold">Recent Orders</p><div id="adminList" class="text-sm text-slate-500 mt-2">No orders yet</div></div>
+<button onclick="showPage('home')" class="w-full py-3 text-slate-500 text-sm">← Back Home</button>
+</div>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t flex justify-around py-3 text-[11px] font-semibold">
+<button onclick="showPage('home')">🏠<br>Home</button>
+<button onclick="showPage('buy')">📶<br>Buy Data</button>
+<button onclick="showPage('fund')">💰<br>Fund</button>
+<button onclick="showPage('history')">🧾<br>History</button>
+</div>
+<script>
+let balance = parseInt(localStorage.getItem('klb_bal')||'0');
+let history = JSON.parse(localStorage.getItem('klb_hist')||'[]');
+let selectedNetwork = 'All';
+let selectedBundle = null;
+const bundles = [
+{net:'9mobile',size:'1GB',price:240,valid:'30 Days'},
+{net:'Airtel',size:'1GB',price:295,valid:'30 Days'},
+{net:'Airtel',size:'5GB',price:1470,valid:'30 Days'},
+{net:'Glo',size:'1GB',price:275,valid:'30 Days'},
+{net:'Glo',size:'5GB',price:1375,valid:'30 Days'},
+{net:'MTN',size:'1GB',price:290,valid:'30 Days'},
+{net:'MTN',size:'2GB',price:580,valid:'30 Days'},
+{net:'MTN',size:'5GB',price:1450,valid:'30 Days'},
+{net:'MTN',size:'10GB',price:2850,valid:'30 Days'},
+{net:'Airtel',size:'2GB',price:590,valid:'30 Days'},
+];
+const colors={MTN:'bg-yellow-400',Airtel:'bg-red-500',Glo:'bg-green-500','9mobile':'bg-emerald-600'};
+function fmt(n){return '₦'+n.toLocaleString()+'.00'}
+function showPage(p){['home','buy','fund','history','profile','admin'].forEach(x=>document.getElementById('page-'+x).classList.add('hide'));document.getElementById('page-'+p).classList.remove('hide');window.scrollTo(0,0);render();}
+function render(){
+document.getElementById('balanceText').innerText=fmt(balance);
+document.getElementById('adminOrders').innerText=history.length;
+let list=document.getElementById('bundleList');list.innerHTML='';
+bundles.slice(0,8).forEach(b=>{list.innerHTML+=`<div onclick="quickBuy('${b.net}','${b.size}',${b.price})" class="bundle-card bg-white rounded-2xl p-3 flex justify-between items-center shadow-sm cursor-pointer"><div class="flex gap-3 items-center"><div class="w-10 h-10 ${colors[b.net]} rounded-xl flex items-center justify-center text-white font-bold text-xs">${b.net.slice(0,2)}</div><div><p class="font-bold text-sm">${b.net} ${b.size}</p><p class="text-xs text-slate-400">30 Days • ${b.size} Data</p></div></div><div class="text-right"><p class="font-extrabold">${fmt(b.price)}</p><p class="text-[11px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full font-bold">Buy Now</p></div></div>`});
+let tabs=document.getElementById('networkTabs');let nets=['All','MTN','Airtel','Glo','9mobile'];tabs.innerHTML='';nets.forEach(n=>{tabs.innerHTML+=`<button onclick="selectedNetwork='${n}';renderBuy()" class="px-4 py-2 rounded-full text-sm font-bold ${selectedNetwork===n?'bg-blue-600 text-white':'bg-white'}">${n}</button>`});
+renderBuy();
+let h=document.getElementById('historyList');let r=document.getElementById('recentList');let a=document.getElementById('adminList');
+if(history.length===0){h.innerHTML='<div class="bg-white p-6 rounded-2xl text-center text-slate-400">No transactions yet</div>';r.innerHTML='No transactions yet';a.innerHTML='No orders yet';}
+else{
+h.innerHTML=history.map(x=>`<div class="bg-white p-3 rounded-2xl flex justify-between"><div><p class="font-bold text-sm">${x.title}</p><p class="text-xs text-slate-400">${x.date}</p></div><b class="${x.amount>0?'text-green-600':'text-red-600'}">${x.amount>0?'+':''}${fmt(Math.abs(x.amount))}</b></div>`).join('');
+r.innerHTML=history.slice(0,3).map(x=>`<div class="flex justify-between py-2 border-b"><span>${x.title}</span><b>${fmt(Math.abs(x.amount))}</b></div>`).join('');
+a.innerHTML=history.map(x=>`<div class="py-1 border-b">${x.title} - ${fmt(Math.abs(x.amount))}</div>`).join('');
+}
+}
+function renderBuy(){
+let c=document.getElementById('buyBundles');c.innerHTML='';
+bundles.filter(b=>selectedNetwork==='All'||b.net===selectedNetwork).forEach(b=>{
+let sel=selectedBundle&&selectedBundle.price===b.price&&selectedBundle.net===b.net;
+c.innerHTML+=`<div onclick="selectBundle('${b.net}','${b.size}',${b.price})" class="p-3.5 rounded-2xl border cursor-pointer flex justify-between ${sel?'border-blue-600 bg-blue-50':'bg-white'}"><span class="font-bold">${b.net} - ${b.size} <span class="text-xs text-slate-400 font-normal">(${b.valid})</span></span><b>${fmt(b.price)}</b></div>`;
+});
+}
+function selectBundle(net,size,price){selectedBundle={net,size,price};document.getElementById('selectedText').innerText=`${net} ${size} - ${fmt(price)}`;renderBuy();}
+function quickBuy(net,size,price){selectedNetwork=net;selectBundle(net,size,price);showPage('buy');}
+function setAmount(v){document.getElementById('fundAmount').value=v}
+function fundWallet(){let v=parseInt(document.getElementById('fundAmount').value||'0');if(v<=0)return alert('Enter amount');balance+=v;history.unshift({title:`Wallet Funded`,amount:v,date:new Date().toLocaleString()});save();alert('Wallet funded with '+fmt(v));showPage('home');}
+function buyNow(){
+if(!selectedBundle)return alert('Select a bundle');
+let phone=document.getElementById('phoneInput').value.trim();
+if(phone.length<10)return alert('Enter valid phone number');
+if(balance<selectedBundle.price)return alert('Insufficient balance. Please Fund Wallet first. Balance: '+fmt(balance));
+balance-=selectedBundle.price;history.unshift({title:`${selectedBundle.net} ${selectedBundle.size} - ${phone}`,amount:-selectedBundle.price,date:new Date().toLocaleString()});save();alert('Success! '+selectedBundle.net+' '+selectedBundle.size+' sent to '+phone);showPage('home');
+}
+function save(){localStorage.setItem('klb_bal',balance);localStorage.setItem('klb_hist',JSON.stringify(history));}
+render();
+</script>
+</body>
+</html>
